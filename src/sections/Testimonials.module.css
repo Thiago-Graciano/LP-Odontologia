@@ -1,0 +1,12 @@
+.section { padding: var(--section-y) var(--pad); background: var(--mist); }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.card { display: grid; gap: 28px; align-content: space-between; height: 100%; padding: 40px; border-radius: 32px; background: #fff; }
+.card blockquote { font-size: 28px; line-height: 1.35; letter-spacing: -0.01em; }
+.who { display: flex; align-items: center; gap: 14px; font-size: 14px; }
+.who strong { font-size: 16px; }
+.who span:last-child { opacity: 0.8; }
+.avatar { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--aqua); color: var(--petrol-deep); font-weight: 600; }
+
+@media (max-width: 860px) {
+  .grid { grid-template-columns: 1fr; }
+}

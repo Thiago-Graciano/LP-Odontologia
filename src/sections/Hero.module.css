@@ -1,0 +1,63 @@
+.hero { position: relative; overflow: hidden; }
+.intro { position: relative; min-height: 100svh; display: grid; align-content: center; justify-items: center; gap: 40px; padding: 140px var(--pad) 80px; }
+.glow { position: absolute; border-radius: 50%; pointer-events: none; }
+.glowAqua { left: -12%; bottom: 5%; width: 760px; height: 520px; background: var(--aqua); opacity: 0.6; filter: blur(180px); }
+.glowCoral { right: -6%; top: -12%; width: 620px; height: 480px; background: var(--coral); opacity: 0.22; filter: blur(200px); }
+
+.title { position: relative; display: grid; justify-items: center; font-size: clamp(56px, 9.7vw, 140px); line-height: 1; letter-spacing: -0.03em; text-align: center; }
+.line { display: block; white-space: nowrap; }
+.slot {
+  display: inline-block;
+  width: 2.14em;
+  height: 1em;
+  border-radius: 0.5em;
+  background-size: cover;
+  background-position: 50% 60%;
+  vertical-align: -0.08em;
+}
+.copy { position: relative; display: grid; justify-items: center; gap: 32px; text-align: center; }
+.copy :global(.lead) { max-width: 46ch; font-size: 19px; }
+.ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+
+.tooth { position: absolute; top: 26%; right: 4%; width: 220px; border: 3px solid #fff; border-radius: 50%; box-shadow: 0 30px 60px rgb(14 59 67 / 0.14); }
+.card { position: absolute; display: grid; gap: 8px; padding: 18px 20px; border-radius: 22px; }
+.cardScan { top: 36%; left: var(--pad); width: 240px; }
+.cardSlot { top: 62%; right: 6%; }
+.cardTitle { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; }
+.badge3d { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--aqua); color: var(--petrol-deep); font-size: 11px; font-weight: 700; }
+.cardText { font-size: 13px; line-height: 1.45; opacity: 0.65; }
+.slotTime { font-size: 28px; font-weight: 400; }
+.reserve { justify-self: start; padding: 8px 14px; border-radius: 999px; background: var(--petrol); color: #fff; font-size: 13px; font-weight: 600; }
+.proof { position: absolute; top: 53%; left: var(--pad); display: flex; align-items: center; gap: 14px; font-size: 13px; }
+.proof strong { font-size: 15px; }
+.avatars { display: flex; }
+.avatars span { display: grid; place-items: center; width: 40px; height: 40px; margin-right: -12px; border: 2px solid #fff; border-radius: 50%; background: var(--aqua); color: var(--petrol-deep); font-size: 12px; font-weight: 600; }
+.avatars span:nth-child(2) { background: var(--coral); }
+.avatars span:nth-child(3) { background: var(--mist); }
+.avatars span:nth-child(4) { background: #fff; }
+.proof > span:last-child { margin-left: 12px; }
+
+/* Fim do scroll. Sem animação, vira um bloco normal abaixo do título. */
+.outro { position: relative; min-height: 100svh; display: flex; align-items: center; padding: 120px var(--pad); }
+.photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 40%; }
+.shade { position: absolute; inset: 0; background: linear-gradient(to right, rgb(246 248 247 / 0.95), rgb(246 248 247 / 0) 55%); }
+.outroContent { position: relative; display: grid; justify-items: start; gap: 28px; max-width: 640px; }
+.outroTitle { font-size: clamp(48px, 5.8vw, 84px); }
+.glassList { position: absolute; right: var(--pad); bottom: 96px; display: grid; gap: 14px; width: 300px; }
+.glassList li { display: grid; gap: 6px; padding: 20px 24px; border-radius: 24px; }
+.glassList strong { font-size: 17px; font-weight: 600; }
+.glassList span { font-size: 14px; line-height: 1.45; opacity: 0.65; }
+
+:global(.motion) .hero { height: 100svh; }
+:global(.motion) .outro { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+:global(.motion) .outro a { pointer-events: auto; }
+:global(.motion) .slot { visibility: hidden; } /* a camada de foto ocupa o lugar dela */
+
+@media (max-width: 1100px) {
+  .tooth, .cardScan, .proof, .cardSlot { display: none; }
+}
+@media (max-width: 760px) {
+  .glassList { display: none; }
+  .shade { background: linear-gradient(to bottom, rgb(246 248 247 / 0.2), rgb(246 248 247 / 0.95) 70%); }
+  .outro { align-items: flex-end; }
+}

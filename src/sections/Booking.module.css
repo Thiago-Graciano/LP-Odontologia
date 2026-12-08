@@ -1,0 +1,23 @@
+.section { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 64px; padding: var(--section-y) var(--pad); background: var(--petrol); color: #fff; }
+.intro { display: grid; gap: 28px; max-width: 700px; }
+.title { font-size: clamp(56px, 7.2vw, 104px); color: #fff; }
+.text { max-width: 48ch; font-size: 18px; line-height: 1.55; opacity: 0.8; }
+.info { display: grid; gap: 6px; font-style: normal; font-size: 15px; font-weight: 500; opacity: 0.75; }
+
+.card { display: grid; gap: 22px; width: min(100%, 460px); padding: 32px; border-radius: 28px; background: #fff; color: var(--ink); }
+.card > :global(.display) { font-size: 26px; font-weight: 400; }
+.days, .slots { display: grid; gap: 8px; margin: 0; padding: 0; border: 0; }
+.days { grid-template-columns: repeat(5, 1fr); }
+.slots { grid-template-columns: repeat(3, 1fr); }
+.days input, .slots input { position: absolute; opacity: 0; }
+.day { display: grid; justify-items: center; gap: 2px; padding: 10px 0; border-radius: 16px; background: var(--mist); font-size: 12px; font-weight: 500; cursor: pointer; }
+.day span { opacity: 0.6; }
+.day strong { font-size: 22px; font-weight: 400; }
+.day:has(input:checked) { background: var(--petrol); color: #fff; }
+.day:has(input:checked) strong { color: #fff; }
+.slot { display: grid; place-items: center; padding: 12px 0; border: 1px solid rgb(14 59 67 / 0.18); border-radius: 999px; font-size: 14px; font-weight: 500; color: var(--petrol); cursor: pointer; }
+.slot:has(input:checked) { border-color: var(--aqua); background: var(--aqua); font-weight: 700; }
+.day:has(input:focus-visible), .slot:has(input:focus-visible) { outline: 2px solid var(--petrol); outline-offset: 2px; }
+.field { display: grid; gap: 8px; font-size: 13px; font-weight: 500; }
+.field input { padding: 14px 16px; border: 1px solid rgb(14 59 67 / 0.2); border-radius: 14px; font-size: 15px; }
+.note { font-size: 13px; opacity: 0.6; }

@@ -1,0 +1,11 @@
+.section { display: grid; grid-template-columns: minmax(0, 640px) 1fr; align-items: center; gap: clamp(40px, 6.6vw, 96px); padding: var(--section-y) var(--pad); }
+.photo { width: 100%; aspect-ratio: 64 / 56; object-fit: cover; border-radius: 32px; }
+.content { display: grid; justify-items: start; gap: 28px; }
+.title { font-size: clamp(48px, 5.8vw, 84px); }
+.perks { display: grid; gap: 14px; font-weight: 500; }
+.perks li { display: flex; align-items: center; gap: 12px; }
+.perks li::before { content: '✓'; display: grid; place-items: center; width: 30px; height: 30px; flex: none; border-radius: 50%; background: var(--mist); color: var(--petrol); font-size: 14px; }
+
+@media (max-width: 900px) {
+  .section { grid-template-columns: 1fr; }
+}
