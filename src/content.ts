@@ -3,7 +3,13 @@ import clinica from './assets/images/clinica.webp'
 import dente from './assets/images/dente.webp'
 import dentista from './assets/images/dentista.webp'
 import renders from './assets/images/renders.webp'
-import sorriso from './assets/images/sorriso.webp'
+import etapaEscaneamento from './assets/images/etapa-escaneamento.webp'
+import etapaProva from './assets/images/etapa-prova.webp'
+import etapaSimulacao from './assets/images/etapa-simulacao.webp'
+import etapaTratamento from './assets/images/etapa-tratamento.webp'
+import sorrisoAntes from './assets/images/sorriso-antes.webp'
+import sorrisoDentesClaros from './assets/images/sorriso-dentes-claros.webp'
+import sorrisoHero from './assets/images/sorriso-hero.webp'
 
 export const brand = {
   name: 'lumi',
@@ -17,12 +23,19 @@ export const nav = [
   { label: 'Dúvidas', href: '#duvidas' },
 ]
 
-export const images = { sorriso, clinica, dente, dentista, renders }
+export const images = { sorrisoAntes, sorrisoDentesClaros, clinica, dente, dentista, renders }
+
+/**
+ * Foto do hero. `focus` é o centro da boca e `mouth` a largura da boca, em fração da foto:
+ * a animação usa isso para a cápsula do título mostrar o sorriso e depois abrir até a foto inteira.
+ * `position` é o object-position da foto na tela cheia.
+ */
+export const heroPhoto = { src: sorrisoHero, width: 1536, height: 864, focus: [0.6, 0.458], mouth: 0.104, position: [0.6, 0.4] } as const
 
 export const hero = {
   lines: ['Sorrir sem', 'pensar', 'duas vezes.'],
   lead: 'Odontologia estética e preventiva com planejamento digital. Você vê como o sorriso vai ficar antes de começar.',
-  photoAlt: 'Mulher sorrindo com dentes brancos e naturais',
+  photoAlt: 'Mulher de cabelo cacheado rindo, com dentes brancos e naturais',
   nextSlot: 'Amanhã, 9h30',
   proof: { count: '+2.400 sorrisos planejados', since: 'na clínica desde 2016', initials: ['FL', 'AM', 'RS', 'JP'] },
   outroTitle: 'Planejado no digital.\nFeito à mão.',
@@ -65,11 +78,12 @@ export const simulator = {
 export const planning = {
   title: 'Você vê o resultado\nantes de começar.',
   lead: 'Quatro etapas, sempre nesta ordem. Nenhum procedimento começa sem a sua aprovação.',
+  hint: 'Passe o mouse sobre uma etapa para ver como ela acontece.',
   steps: [
-    { title: 'Escaneamento 3D', text: 'Sem massinha: um scanner copia seus dentes em cerca de 5 minutos.' },
-    { title: 'Simulação', text: 'Mostramos na tela como o sorriso vai ficar e ajustamos junto com você.' },
-    { title: 'Prova em boca', text: 'Uma versão provisória para você sentir o formato antes do definitivo.' },
-    { title: 'Tratamento', text: 'Executamos o plano aprovado, com retornos já agendados.' },
+    { image: etapaEscaneamento, title: 'Escaneamento 3D', text: 'Sem massinha: um scanner copia seus dentes em cerca de 5 minutos.' },
+    { image: etapaSimulacao, title: 'Simulação', text: 'Mostramos na tela como o sorriso vai ficar e ajustamos junto com você.' },
+    { image: etapaProva, title: 'Prova em boca', text: 'Uma versão provisória para você sentir o formato antes do definitivo.' },
+    { image: etapaTratamento, title: 'Tratamento', text: 'Executamos o plano aprovado, com retornos já agendados.' },
   ],
 }
 
@@ -87,7 +101,6 @@ export const dentist = {
   cro: 'CRO 00000 (fictício)',
   imageAlt: 'Dra. Marina Alves sorrindo no consultório',
   // Assinatura desenhada no Figma (viewBox 0 0 242 100).
-  signature: 'M 24.96 81.93 C 21.66 76.85 6.51 63.84 5.35 51.63 C 4.19 39.42 9.80 17.14 17.83 8.85 C 25.85 0.56 45.72 -2.12 53.48 1.72 C 61.23 5.55 66.58 22.48 64.17 32.02 C 61.76 41.56 47.50 51.89 39.22 58.76 C 30.93 65.62 11.32 71.23 14.26 73.02 C 17.20 74.80 47.24 75.16 57.04 69.45 C 66.84 63.75 68.89 38.79 73.08 38.79 C 77.27 38.79 79.05 68.29 82.00 69.45 C 84.94 70.61 87.97 45.48 90.91 45.48 C 93.85 45.48 96.88 70.70 99.82 69.45 C 102.76 68.20 105.79 38.17 108.73 38.17 C 111.67 38.17 114.70 68.20 117.65 69.45 C 120.59 70.70 123.62 45.57 126.56 45.57 C 129.50 45.57 132.80 75.96 135.47 69.45 C 138.14 62.95 141.98 7.60 142.60 6.71 C 143.22 5.82 137.88 53.68 139.04 64.10 C 140.19 74.53 146.17 64.10 149.73 69.45 C 153.30 74.80 159.53 94.67 160.43 96.19 C 161.32 97.70 153.92 83.98 155.08 78.36 C 156.24 72.75 164.26 74.18 167.56 62.32 C 170.85 50.47 174.06 6.97 174.69 7.33 C 175.31 7.60 169.96 53.77 171.12 64.10 C 172.28 74.44 178.25 64.10 181.82 69.45 C 185.38 74.80 191.62 94.67 192.51 96.19 C 193.40 97.70 186.01 83.98 187.16 78.36 C 188.32 72.75 194.03 66.51 199.64 62.32 C 205.26 58.13 214.79 51.00 221.03 53.41 C 227.27 55.82 253.47 69.45 237.07 76.58 C 220.67 83.71 154.63 92.36 122.82 96.19 C 91.09 100.02 66.84 100.38 46.35 99.75 C 25.85 99.13 7.75 93.78 0 92.62',
 }
 
 export const testimonials = {
