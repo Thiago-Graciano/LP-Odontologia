@@ -4,18 +4,20 @@ import s from './Simulator.module.css'
 
 /**
  * Comparador antes e depois. O controle é um <input type="range"> de verdade por cima da foto:
- * funciona com mouse, toque e teclado sem código extra. A escala de tons muda a intensidade.
+ * funciona com mouse, toque e teclado sem código extra.
+ * Só os dentes mudam: o "depois" é uma camada com apenas os dentes clareados (o resto é transparente,
+ * ver tools/gerar_clareamento.py), e o tom escolhido na escala é a opacidade dessa camada.
  */
 export function Simulator() {
-  const [split, setSplit] = useState(50)
+  const [split, setSplit] = useState(66) // a linha começa cortando o sorriso ao meio
   const [shade, setShade] = useState(3)
   const strength = simulator.shades[shade].strength / 100
 
   return (
     <section id="simulador" className={s.section} aria-labelledby="simulador-title">
       <div className={s.compare} style={{ '--split': `${split}%`, '--s': strength } as CSSProperties}>
-        <img src={images.sorriso} alt="Sorriso antes do clareamento" loading="lazy" />
-        <img className={s.after} src={images.sorriso} alt="Simulação do sorriso depois do clareamento" loading="lazy" />
+        <img src={images.sorrisoAntes} alt="Sorriso antes do clareamento" loading="lazy" />
+        <img className={s.after} src={images.sorrisoDentesClaros} alt="Simulação dos mesmos dentes depois do clareamento" loading="lazy" />
         <span className={s.divider} aria-hidden="true"><span className={s.knob}>‹ ›</span></span>
         <span className={`glass ${s.label}`}>Hoje</span>
         <span className={`glass ${s.label} ${s.labelRight}`}>Depois, em simulação</span>
