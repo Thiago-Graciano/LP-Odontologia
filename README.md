@@ -21,6 +21,9 @@ npm test
 - **Cores e fontes:** variáveis no topo de `src/styles/global.css`.
 - **Seções:** `src/sections/`, uma por arquivo, cada uma com seu CSS Module ao lado.
 - **Animações:** ficam dentro do `useGSAP` de cada seção. As curvas de easing e o registro dos plugins estão em `src/lib/motion.ts`.
+- **Simulador de clareamento:** usa `sorriso-antes.webp` (dentes amarelados) e `sorriso-dentes-claros.webp` (só os dentes, fundo transparente). As duas imagens saem de `sorriso.webp` com `python3 tools/gerar_clareamento.py`. Para trocar a foto, ajuste a caixa `BOCA` no script.
+- **Assinatura da dentista:** `src/signatures.ts` é gerado por `tools/gerar_assinaturas.py`. Para outro nome, mude `NOMES` e rode de novo. Precisa de `pip install Hershey-Fonts`.
+- **Foto do hero:** `heroPhoto` em `src/content.ts`. `focus` e `mouth` dizem onde fica a boca, para a cápsula do título mostrar o sorriso.
 
 ## Publicar na Cloudflare Pages
 
